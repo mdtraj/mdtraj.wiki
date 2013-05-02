@@ -1,5 +1,5 @@
-## Idea
-I want to formalize the format for storing HDF5 Trajectories on disk, and provide some kind of a "contract" that our code can say that it implements. It makes sense for the writers of trajectories to try to stick to this contract as closely as possible, and for the readers of trajectories to be as flexible as possible in reading trajectories.
+## Overview
+This is the specification for a molecular dynamics trajectory file format based on HDF5 which is supported by the MDTraj package.
 
 ## Why HDF5?
 ### Design Goals
