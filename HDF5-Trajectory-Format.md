@@ -29,7 +29,6 @@ This specification is heavily influenced by the AMBER NetCDF [standard](http://a
 - **program (required)** Creators shall set this attribute to the name of the creating program or module.
 - **programVersion (required)** Creators shall set this attribute to the preferred textual formatting of the current version number of the creating program or module.
 - **title (optional)** Creators may set use this attribute to represent a user-defined title for the data represented in the file. Absence of a title may be indicated by omitting the attribute or by including it with an empty string value.
-- **topology  (optional, but highly recommended)** For protein systems, creators shall describe the topology of the system in ASCII encoded JSON. The format for the topology definition is described in the topology subsection of this document.
 - **randomState (optional), ASCII-encoded string** Creators may optionally describe the
   state of their internal random number generators at the start of their simulation.
   The semantics of this string are specific to the MD code and are not specified by
@@ -66,9 +65,10 @@ This specification is heavily influenced by the AMBER NetCDF [standard](http://a
  simulation, a creator may optionally notate each frame in the simulation with a value of lambda.
 - **constraints (optional), shape=(n_constraints, 3), type=CompoundType(int, int, float) units=[None, None, "nanometers"]**
   Creators may optionally describe any constraints applied to the bond lengths. `constraints` shall be a compound-type table (referred to a table as opposed to an array in the pytables documentation), such that the first two entries are the indices of the two atoms involved in the constant, and the final entry is the distance those atoms are constrained to.
+- **topology  (optional, but highly recommended), shape=(1, length_as_needed) type=string** For protein systems, creators shall describe the topology of the system in ASCII encoded JSON. The format for the topology definition is described in the topology subsection of this document. The JSON string encoding the topology shall be stored as the sole row in an array of strings.
 
 ### Array Metadata
-- For arrays that contain naturally unitted numbers (which is all of them), creators shall explicitly declare their units. The unit system of length=nanometers, time=picoseconds, mass=daltons, temperature=Kelvin, energy=kJ/mol, force=kJ/mol/nm shall be used everywhere. For angles, degrees shall be used. The units shall be set as an "attribute", on the array, under the key "units", within the parlance of HDF5. It shall be a string.
+- For arrays that contain naturally unitted numbers (which is all of them except for 'topology'), creators shall explicitly declare their units. The unit system of length=nanometers, time=picoseconds, mass=daltons, temperature=Kelvin, energy=kJ/mol, force=kJ/mol/nm shall be used everywhere. For angles, degrees shall be used. The units shall be set as an "attribute", on the array, under the key "units", within the parlance of HDF5. It shall be a string.
 
 - For arrays that contain numbers which have been rounded to a certain number of significant digits, creators shall declare the number of significant digits by setting the "least_significant_digit" attribue, which should be a positive integer.
 
