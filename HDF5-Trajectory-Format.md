@@ -16,7 +16,7 @@ This specification is heavily influenced by the AMBER NetCDF [standard](http://a
 
 ### Encoding
 - Files will be encoded in HDF5, [a data model, library, and file format for storing and managing data](http://www.hdfgroup.org/HDF5/) produced at NCSA.
-- Arrays may use be encoded with zlib compression.
+- Arrays may be encoded with zlib compression.
 - Libraries implementing this standard may, at their desecration, round the data to an appropriate number of significant digits, which can significantly enhance zlib compression ratios.
 
 ### Recommended file extensions
